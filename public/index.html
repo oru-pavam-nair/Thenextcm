@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheNextCM Website Trend Analyser</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-panel">
+      <div>
+        <p class="eyebrow">KERALA · 2026</p>
+        <h1>TheNextCM Website Trend Analyser</h1>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshButton" class="btn secondary">Manual refresh</button>
+      </div>
+    </header>
+
+    <section class="status-grid">
+      <article class="status-card">
+        <span>Current leader</span>
+        <strong id="leaderName">Loading...</strong>
+      </article>
+      <article class="status-card">
+        <span>Overtake ETA</span>
+        <strong id="etaText">Calculating...</strong>
+      </article>
+      <article class="status-card">
+        <span>Vote delta/sec</span>
+        <strong id="rateText">Waiting...</strong>
+      </article>
+    </section>
+
+    <section class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-card-header"><h2>Dynamic vote share</h2></div>
+        <canvas id="shareChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header"><h2>Votes per second line graph</h2></div>
+        <canvas id="trendChart"></canvas>
+      </div>
+      <div class="chart-card full-width">
+        <div class="chart-card-header"><h2>Vote volume & overtaking pressure</h2></div>
+        <canvas id="pressureChart"></canvas>
+      </div>
+    </section>
+
+    <section class="analysis-panel">
+      <div class="analysis-text">
+        <h2>Forecast summary</h2>
+        <p id="summaryText">The second-best candidate's velocity is tracked in real time. If the trailing candidate keeps gaining at this rate, the projected overtaking time appears below.</p>
+      </div>
+      <div class="stats-list">
+        <div class="stat-item">
+          <span>First place votes</span>
+          <strong id="firstVotes">—</strong>
+        </div>
+        <div class="stat-item">
+          <span>Second place votes</span>
+          <strong id="secondVotes">—</strong>
+        </div>
+        <div class="stat-item">
+          <span>Vote gap</span>
+          <strong id="voteGap">—</strong>
+        </div>
+        <div class="stat-item">
+          <span>Trend strength</span>
+          <strong id="trendStrength">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="footnote-panel">
+      <p>This is the analyser of the website TheNextCM.com. For voting yourself, go here: <a href="https://thenextcm.com/" target="_blank" rel="noopener noreferrer">https://thenextcm.com/</a>. Data source: emerging live poll endpoint from the target site. Vote tallies update every 3 seconds and the prediction is calculated from the latest vote rate.</p>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
